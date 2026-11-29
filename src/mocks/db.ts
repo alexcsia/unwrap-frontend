@@ -13,7 +13,7 @@ export interface MockDb {
   recentTracks: RecentTracks[];
 }
 
-const STORAGE_KEY = "__mock_db_v1__";
+const STORAGE_KEY = "mock_db";
 
 const daysAgo = (n: number) => new Date(Date.now() - n * 24 * 60 * 60 * 1000);
 
