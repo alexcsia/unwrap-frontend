@@ -21,4 +21,4 @@ export const getTimeListened = (params?: StatsParams) =>
     .then((r) => r.data);
 
 export const getRecentTracks = () =>
-  api.get<RecentTracks[]>("/api/recent").then((r) => r.data);
+  api.get<RecentTracks[]>("/api/history/recent").then((r) => r.data);
