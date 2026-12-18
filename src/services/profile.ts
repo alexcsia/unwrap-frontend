@@ -13,8 +13,8 @@ export const updateProfile = (payload: UpdateProfilePayload) =>
 
 export const changePassword = (payload: ChangePasswordPayload) =>
   api
-    .post<{ message: string }>("/auth/change-password", payload)
+    .patch<{ message: string }>("/auth/change-password", payload)
     .then((r) => r.data);
 
 export const deleteAccount = () =>
-  api.delete<{ message: string }>("/user/account").then((r) => r.data);
+  api.delete<{ message: string }>("/user").then((r) => r.data);

@@ -69,7 +69,7 @@ defineProps<{
                 track.trackName
               }}</span>
               <span class="text-xs text-neutral-400"
-                >{{ track.artistName }} &bull; {{ track.albumName }}</span
+                >{{ track.artistName }} - {{ track.albumName }}</span
               >
             </div>
             <button
