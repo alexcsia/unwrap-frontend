@@ -17,7 +17,7 @@ export const profileHandlers = [
     return HttpResponse.json(db.user);
   }),
 
-  http.delete(`${API}/user/account`, async () => {
+  http.delete(`${API}/user`, async () => {
     await delay(80);
     return HttpResponse.json({ message: "Account deleted" });
   }),
