@@ -1,6 +1,5 @@
 import axios from "axios";
 import { useAuthStore } from "@/stores/auth";
-import router from "@/router";
 
 const VITE_API_URL = import.meta.env.VITE_API_URL;
 
@@ -45,10 +44,6 @@ api.interceptors.response.use(
       } catch {
         const auth = useAuthStore();
         auth.clearUser();
-
-        if (router.currentRoute.value.name !== "login") {
-          await router.replace({ name: "login" });
-        }
 
         return Promise.reject(
           new ApiError(401, "Your session has expired.", "SESSION_EXPIRED"),
