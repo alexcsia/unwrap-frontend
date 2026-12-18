@@ -63,15 +63,25 @@ const router = createRouter({
     },
   ],
 });
-
 router.beforeEach(async (to) => {
   const authStore = useAuthStore();
 
   if (!authStore.isInitialized) {
-    await authStore.fetchUser();
+    try {
+      await authStore.fetchUser();
+    } catch (error) {
+      console.error("Auth initialization failed:", error);
+    }
   }
   if (to.meta.requiresAuth && !authStore.isAuthenticated) {
-    return { name: "login", query: { redirect: to.fullPath } };
+    return {
+      name: "login",
+      query: { redirect: to.fullPath },
+    };
+  }
+
+  if (to.meta.guestOnly && authStore.isAuthenticated) {
+    return { name: "dashboard" };
   }
 
   return true;

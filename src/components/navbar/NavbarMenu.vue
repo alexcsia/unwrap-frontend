@@ -52,7 +52,7 @@ const signOut = async () => {
     await authStore.logout();
     queryClient.clear();
     isOpen.value = false;
-    await router.replace("/login");
+    await router.replace({ name: "dashboard" });
   } catch (err) {
     console.error(err);
     error.value =

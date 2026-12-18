@@ -15,11 +15,14 @@ export const useAuthStore = defineStore("auth", () => {
     if (isInitialized.value) return;
 
     try {
-      const res = await getProfile();
+      await getProfile();
       isAuthenticated.value = true;
-      return res;
-    } catch {
-      isAuthenticated.value = false;
+    } catch (error: any) {
+      if (error.response?.status === 401) {
+        isAuthenticated.value = false;
+      } else {
+        throw error;
+      }
     } finally {
       isInitialized.value = true;
     }
