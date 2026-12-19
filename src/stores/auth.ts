@@ -6,6 +6,7 @@ import {
   logout as apiLogout,
 } from "@/services/auth";
 import { getProfile } from "@/services/profile";
+import { queryClient } from "@/lib/queryClient";
 
 export const useAuthStore = defineStore("auth", () => {
   const isAuthenticated = ref(false);
@@ -35,6 +36,7 @@ export const useAuthStore = defineStore("auth", () => {
 
   function clearUser() {
     isAuthenticated.value = false;
+    queryClient.clear();
     isInitialized.value = true;
   }
 
