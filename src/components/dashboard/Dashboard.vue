@@ -2,6 +2,9 @@
 import { usePlatforms } from "@/composables/platforms/usePlatforms";
 import RecentTracksCard from "./RecentTracksCard.vue";
 import { useRecentTracks } from "@/composables/dashboard/useRecentTracks.ts";
+import { useAuthStore } from "@/stores/auth";
+
+const authStore = useAuthStore();
 
 const { hasPlatform, isPending, isError } = usePlatforms();
 const { data: recentTracks } = useRecentTracks();
@@ -25,7 +28,7 @@ const { data: recentTracks } = useRecentTracks();
         </p>
       </div>
 
-      <template v-if="!isPending && !isError">
+      <template v-if="authStore.isAuthenticated && !isPending && !isError">
         <div
           v-if="hasPlatform"
           class="mt-8 flex flex-col items-center justify-center gap-2.5"
