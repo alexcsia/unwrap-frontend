@@ -28,13 +28,13 @@ const { data: recentTracks } = useRecentTracks();
         </p>
       </div>
 
-      <template v-if="authStore.isAuthenticated && !isPending && !isError">
+      <div v-if="authStore.isAuthenticated && !isPending && !isError">
         <div
           v-if="hasPlatform"
           class="mt-8 flex flex-col items-center justify-center gap-2.5"
         >
           <RecentTracksCard
-            v-for="track in recentTracks ?? []"
+            v-for="track in recentTracks"
             :key="`${track.playedAt}-${track.trackName}`"
             :artists-names="track.artistsNames"
             :track-name="track.trackName"
@@ -51,7 +51,7 @@ const { data: recentTracks } = useRecentTracks();
             <span aria-hidden="true">→</span>
           </RouterLink>
         </div>
-      </template>
+      </div>
     </section>
 
     <section class="mt-16">
