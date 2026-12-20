@@ -1,8 +1,6 @@
-import type { Platform } from "@/components/fileUpload/FileUploader.vue";
-
 export interface UploadHistoryPayload {
   file: File;
-  platform: Platform;
+  platform: "spotify";
 }
 
 export interface UploadHistoryResponse {
