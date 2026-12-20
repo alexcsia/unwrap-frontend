@@ -8,9 +8,12 @@ export function useUploadHistory() {
 
   return useMutation({
     mutationFn: uploadSpotifyHistory,
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["recentTracks"] });
-      queryClient.invalidateQueries({ queryKey: KEY });
+
+    onSuccess: async () => {
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: ["recentTracks"] }),
+        queryClient.invalidateQueries({ queryKey: KEY }),
+      ]);
     },
   });
 }

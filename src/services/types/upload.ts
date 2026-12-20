@@ -6,6 +6,6 @@ export interface UploadHistoryPayload {
 }
 
 export interface UploadHistoryResponse {
-  success: boolean;
-  message: string;
+  uploadId: string;
+  url: string;
 }
