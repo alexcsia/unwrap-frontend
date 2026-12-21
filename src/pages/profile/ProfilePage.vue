@@ -137,7 +137,7 @@ async function handleDeleteAccount() {
           Could not load your profile.
         </div>
 
-        <div v-else-if="profile">
+        <div v-if="profile">
           <ProfileField
             label="Username"
             type="text"
@@ -151,6 +151,12 @@ async function handleDeleteAccount() {
             :value="email"
             @save="updateEmail"
           />
+        </div>
+
+        <div v-else-if="isLoading">Loading profile...</div>
+
+        <div v-else-if="isError" class="text-error">
+          Could not load your profile.
         </div>
       </section>
 
