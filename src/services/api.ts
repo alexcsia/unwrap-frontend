@@ -1,12 +1,12 @@
 import axios from "axios";
 import { useAuthStore } from "@/stores/auth";
-import router from "@/router";
 
 const VITE_API_URL = import.meta.env.VITE_API_URL;
 
 export class ApiError extends Error {
   public status: number;
   public code: string;
+
   constructor(status: number, message: string, code: string) {
     super(message);
     this.status = status;
@@ -22,7 +22,6 @@ export const api = axios.create({
 });
 
 let refreshPromise: Promise<unknown> | null = null;
-let redirectingToLogin = false;
 
 api.interceptors.response.use(
   (res) => res,
@@ -47,21 +46,6 @@ api.interceptors.response.use(
       } catch {
         const auth = useAuthStore();
         auth.clearUser();
-
-        if (!redirectingToLogin && router.currentRoute.value.name !== "login") {
-          redirectingToLogin = true;
-
-          try {
-            await router.replace({
-              name: "login",
-              query: {
-                redirect: router.currentRoute.value.fullPath,
-              },
-            });
-          } finally {
-            redirectingToLogin = false;
-          }
-        }
 
         return Promise.reject(
           new ApiError(401, "Your session has expired.", "SESSION_EXPIRED"),
